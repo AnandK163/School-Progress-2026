@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PM SHRI ZPHS THEEGALPAHAD - Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #0f172a;
+            --secondary-blue: #1e3a8a;
+            --primary-green: #064e3b;
+            --accent-gold: #fbbf24;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            background-color: #000;
+            color: white;
+        }
+
+        #presentation-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(1.05);
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+            z-index: 10;
+        }
+
+        .slide.prev {
+            transform: scale(0.95);
+        }
+
+        .slide-bg {
+            position: absolute;
+            top: -5%;
+            left: -5%;
+            width: 110%;
+            height: 110%;
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Cinematic Pan/Zoom effect */
+        @keyframes kenburns {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.05) translate(-1%, -1%); }
+        }
+
+        .slide.active .slide-bg {
+            animation: kenburns 20s ease-out forwards;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(6, 78, 59, 0.75) 100%);
+            z-index: 1;
+        }
+
+        .content-layer {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 1200px;
+            padding: 2rem;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            padding: 3rem;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.7);
+        }
+
+        h1, h2, h3 { font-weight: 700; line-height: 1.2; text-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .text-gold { color: var(--accent-gold); }
+        .bg-gold { background-color: var(--accent-gold); }
+        
+        .title-huge { font-size: 4.5rem; font-weight: 800; letter-spacing: -1px; }
+        .subtitle-large { font-size: 2.5rem; font-weight: 600; }
+        .quote-text { font-size: 2.2rem; font-style: italic; font-weight: 300; line-height: 1.4; }
+
+        .controls {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 100;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .control-btn:hover { background: rgba(255, 255, 255, 0.5); transform: scale(1.1); box-shadow: 0 0 15px rgba(255,255,255,0.3); }
+        
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 6px;
+            background: var(--accent-gold);
+            z-index: 100;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--accent-gold);
+        }
+
+        .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .active .animate-up { animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; opacity: 0; }
+        .active .delay-1 { animation-delay: 0.2s; }
+        .active .delay-2 { animation-delay: 0.4s; }
+        .active .delay-3 { animation-delay: 0.6s; }
+
+        .timeline-container { border-left: 4px solid var(--accent-gold); padding-left: 2rem; margin-left: 1rem; }
+        .timeline-item { position: relative; margin-bottom: 2.5rem; padding-left: 1rem; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -3.6rem; top: 0.5rem; width: 1.25rem; height: 1.25rem;
+            background: var(--accent-gold); border-radius: 50%; border: 4px solid #000;
+            box-shadow: 0 0 10px var(--accent-gold);
+        }
+
+        .process-arrow { display: flex; align-items: center; justify-content: center; margin: 1rem 0; color: var(--accent-gold); font-size: 1.5rem; text-shadow: 0 0 10px rgba(251,191,36,0.5); }
+
+        .collage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 220px);
+            gap: 1.5rem;
+        }
+        .collage-img {
+            width: 100%; height: 100%; object-fit: cover; border-radius: 0.75rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+        }
+        .collage-img:hover { transform: scale(1.05); z-index: 10; position: relative; }
+    </style>
+</head>
+<body>
+
+<div id="presentation-container">
+    
+    <div class="slide active">
+        <div class="slide-bg" style="background-image: url('images/extra3.jpeg');"></div>
+        <div class="overlay" style="background: linear-gradient(to bottom right, rgba(30, 58, 138, 0.85), rgba(0, 0, 0, 0.7));"></div>
+        <div class="content-layer text-center">
+            <h1 class="title-huge text-gold animate-up">PM SHRI ZPHS THEEGALPAHAD</h1>
+            <h2 class="text-4xl mt-4 text-blue-100 animate-up delay-1">A Journey from Hope to Excellence</h2>
+            <div class="mt-16 w-3/4 mx-auto border-t border-b border-white/30 py-10 animate-up delay-2 glass-panel" style="padding:3rem;">
+                <p class="quote-text">"Education is not about buildings.<br><span class="text-gold font-semibold">It is about people who believe in children.</span>"</p>
+            </div>
+            <p class="mt-12 text-lg tracking-[0.3em] uppercase text-gray-300 animate-up delay-3 font-semibold">Transforming Lives Through Education</p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-bg" style="background-image: url('images/Assembly.jpeg');"></div>
+        <div class="overlay" style="background: rgba(15, 23, 42, 0.8);"></div>
+        <div class="content-layer">
+            <div class="glass-panel animate-up">
+                <h2 class="subtitle-large text-gold mb-8">Our School at a Glance</h2>
+                <div class="grid grid-cols-2 gap-10 items-center">
+                    <div>
+                        <ul class="space-y-6 text-2xl">
+                            <li class="flex items-center"><i class="fas fa-map-marker-alt text-gold w-12 text-3xl"></i> Mancherial District</li>
+                            <li class="flex items-center"><i class="fas fa-school text-gold w-12 text-3xl"></i> PM SHRI Recognised</li>
+                            <li class="flex items-center"><i class="fas fa-users text-gold w-12 text-3xl"></i> 420+ Student Strength</li>
+                            <li class="flex items-center"><i class="fas fa-tree text-gold w-12 text-3xl"></i> Beautiful, Green Campus</li>
+                            <li class="flex items-center"><i class="fas fa-shield-alt text-gold w-12 text-3xl"></i> Safe Learning Environment</li>
+                        </ul>
+                    </div>
+                    <div class="rounded-xl overflow-hidden border-4 border-white/20 shadow-2xl relative group">
+                        <img src="images/Assembly.jpeg" alt="Assembly" class="w-full h-auto transition duration-500 group-hover:scale-105">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-bg" style="background-image: url('images/Together.jpeg');"></div>
+        <div class="overlay" style="background: linear-gradient(135deg, rgba(6,78,59,0.9) 0%, rgba(30,58,138,0.9) 100%);"></div>
+        <div class="content-layer text-center">
+            <h2 class="title-huge text-gold mb-16 animate-up">Our Vision & Mission</h2>
+            <div class="grid grid-cols-3 gap-8 animate-up delay-1">
+                <div class="glass-card text-center p-8">
+                    <i class="fas fa-child text-6xl text-gold mb-6 drop-shadow-lg"></i>
+                    <h3 class="text-3xl font-bold mb-4">Child First</h3>
+                    <p class="text-gray-200 text-lg">Every decision revolves around the well-being and success of our students.</p>
+                </div>
+                <div class="glass-card text-center p-8 transform scale-110 border-gold border-2 shadow-[0_0_30px_rgba(251,191,36,0.3)]">
+                    <i class="fas fa-star text-6xl text-gold mb-6 drop-shadow-lg"></i>
+                    <h3 class="text-3xl font-bold mb-4 text-gold">Quality Education</h3>
+                    <p class="text-gray-200 text-lg">Delivering excellence through modern pedagogy and dedicated teaching.</p>
+                </div>
+                <div class="glass-card text-center p-8">
+                    <i class="fas fa-hands-holding-circle text-6xl text-gold mb-6 drop-shadow-lg"></i>
+                    <h3 class="text-3xl font-bold mb-4">Holistic Development</h3>
+                    <p class="text-gray-200 text-lg">Fostering inclusive learning that shapes well-rounded citizens.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-bg" style="background-image: url('images/SwachBharat.jpeg');"></div>
+        <div class="overlay" style="background: rgba(15, 23, 42, 0.85);"></div>
+        <div class="content-layer">
+            <div class="grid grid-cols-2 gap-12 items-center">
+                <div class="animate-up glass-panel">
+                    <h2 class="subtitle-large text-gold mb-6">The Turning Point</h2>
+                    <p class="text-2xl text-white mb-8 leading-relaxed font-light">Transformation doesn't happen overnight. It begins when a community decides to rewrite its own story.</p>
+                    <ul class="space-y-4 text-xl font-semibold">
+                        <li class="flex items-center bg-white/10 p-4 rounded-lg border border-white/10"><i class="fas fa-check-circle text-green-400 mr-4 text-2xl"></i> Dedicated Teachers</li>
+                        <li class="flex items-center bg-white/10 p-4 rounded-lg border border-white/10"><i class="fas fa-check-circle text-green-400 mr-4 text-2xl"></i> Visionary Headmaster</li>
+                        <li class="flex items-center bg-white/10 p-4 rounded-lg border border-white/10"><i class="fas fa-check-circle text-green-400 mr-4 text-2xl"></i> Community Trust Building</li>
+                        <li class="flex items-center bg-white/10 p-4 rounded-lg border border-white/10"><i class="fas fa-check-circle text-green-400 mr-4 text-2xl"></i> Earning Parent Confidence</li>
+                    </ul>
+                </div>
+                <div class="animate-up delay-1">
+                    <img src="images/SwachBharat.jpeg" alt="Swachh Bharat Murals" class="rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.7)] border-2 border-white/20">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="overlay" style="background: radial-gradient(circle at center, #1e3a8a 0%, #0f172a 100%);"></div>
+        <div class="content-layer text-center">
+            <h2 class="subtitle-large text-gold mb-4 animate-up">Enrollment Growth</h2>
+            <p class="text-3xl mb-12 text-blue-100 animate-up font-light">Parents are choosing Government Schools over Private Schools.</p>
+            
+            <div class="grid grid-cols-3 gap-8 mb-12 animate-up delay-1">
+                <div class="glass-card flex flex-col justify-center items-center py-10">
+                    <h3 class="text-gray-300 text-xl uppercase tracking-wider mb-4 font-semibold">Current Strength</h3>
+                    <div class="text-7xl font-bold text-white mb-4 counter drop-shadow-lg" data-target="420">0</div>
+                    <p class="text-green-400 font-bold text-xl">Students</p>
+                </div>
+                <div class="glass-card flex flex-col justify-center items-center py-10 border-gold border-2 bg-blue-900/30 transform scale-110">
+                    <h3 class="text-gray-300 text-xl uppercase tracking-wider mb-4 font-semibold">Admissions This Year</h3>
+                    <div class="text-7xl font-bold text-gold mb-4 drop-shadow-lg">+<span class="counter" data-target="150">0</span></div>
+                    <p class="text-blue-200 text-md bg-blue-900/50 px-4 py-1 rounded-full">Admission Process Continuing</p>
+                </div>
+                <div class="glass-card flex flex-col justify-center items-center py-10">
+                    <h3 class="text-gray-300 text-xl uppercase tracking-wider mb-4 font-semibold text-center">Shifted from Private</h3>
+                    <div class="text-7xl font-bold text-white mb-4 drop-shadow-lg"><span class="counter" data-target="100">0</span>+</div>
+                    <p class="text-green-400 font-bold text-xl">Students</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-bg" style="background-image: url('images/Together.jpeg');"></div>
+        <div class="overlay" style="background: rgba(6, 78, 59, 0.85);"></div>
+        <div class="content-layer">
+            <h2 class="subtitle-large text-gold text-center mb-12 animate-up">Why Parents Trust Our School</h2>
+            <div class="grid-cards animate-up delay-1">
+                <div class="glass-card text-center py-8"><i class="fas fa-chalkboard-teacher text-4xl text-gold mb-4"></i><h4 class="text-xl font-semibold">Teacher Dedication</h4></div>
+                <div class="glass-card text-center py-8"><i class="fas fa-heart text-4xl text-gold mb-4"></i><h4 class="text-xl font-semibold">Personal Care</h4></div>
+                <div class="glass-card text-center py-8"><i class="fas fa-balance-scale text-4xl text-gold mb-4"></i><h4 class="text-xl font-semibold">Discipline</h4></div>
+                <div class="glass-card text-center py-8"><i class="fas fa-graduation-cap text-4xl text-gold mb-4"></i><h4 class="text-xl font-semibold">Academic Excellence</h4></div>
+                <div class="glass-card text-center py-8"><i class="fas fa-shield-alt text-4xl text-gold mb-4"></i><h4 class="text-xl font-semibold">Safe Campus</h4></div>
+                <div class="glass-card text-center py-8"><i class="fas fa-comments text-4xl text-gold mb-4"></i><h4 class="text-xl font-semibold">Counselling</h4></div>
+                <div class="glass-card text-center py-8"><i class="fas fa-seedling text-4xl text-gold mb-4"></i><h4 class="text-xl font-semibold">Value Education</h4></div>
+                <div class="glass-card text-center py-8"><i class="fas fa-route text-4xl text-gold mb-4"></i><h4 class="text-xl font-semibold">Continuous Mentoring</h4></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-bg" style="background-image: url('images/extra3.jpeg');"></div>
+        <div class="overlay" style="background: rgba(15, 23, 42, 0.85);"></div>
+        <div class="content-layer">
+            <div class="glass-panel animate-up flex items-center">
+                <div class="w-1/2 pr-10 border-r border-white/20">
+                    <h2 class="title-huge text-gold mb-8 text-5xl">Academic Excellence</h2>
+                    <ul class="space-y-6 text-2xl">
+                        <li class="flex items-center"><i class="fas fa-award text-yellow-400 mr-4 text-3xl w-10"></i> Continuous Mandal Topper</li>
+                        <li class="flex items-center"><i class="fas fa-trophy text-yellow-400 mr-4 text-3xl w-10"></i> Naspur Mandal Topper</li>
+                        <li class="flex items-center"><i class="fas fa-certificate text-yellow-400 mr-4 text-3xl w-10"></i> Outstanding Board Results</li>
+                        <li class="flex items-center"><i class="fas fa-book-open text-yellow-400 mr-4 text-3xl w-10"></i> Strong Classroom Teaching</li>
+                        <li class="flex items-center"><i class="fas fa-hands-helping text-yellow-400 mr-4 text-3xl w-10"></i> Remedial Coaching</li>
+                    </ul>
+                </div>
+                <div class="w-1/2 pl-12 flex flex-col justify-center items-center">
+                    <div class="relative">
+                        <i class="fas fa-medal text-9xl text-gold mb-6 drop-shadow-[0_0_30px_rgba(251,191,36,0.6)]"></i>
+                        <i class="fas fa-star absolute top-0 right-0 text-white text-3xl animate-pulse"></i>
+                    </div>
+                    <h3 class="text-4xl font-bold text-center mt-4">Consistency in Quality</h3>
+                    <p class="text-blue-200 mt-4 text-xl text-center">Setting benchmarks in Government Education</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="overlay" style="background: linear-gradient(135deg, #0f172a, #1e3a8a);"></div>
+        <div class="content-layer text-center">
+            <h2 class="title-huge text-gold mb-16 animate-up">SSC Success Story</h2>
+            <div class="flex justify-center gap-10 animate-up delay-1">
+                <div class="glass-card w-1/3 py-16 border-t-8 border-t-gold hover:border-t-white transition-all">
+                    <div class="text-7xl mb-6 drop-shadow-lg">🏆</div>
+                    <div class="text-6xl font-bold text-white mb-4">10 GPA</div>
+                    <p class="text-2xl text-gray-300">in SSC 2024</p>
+                </div>
+                <div class="glass-card w-1/3 py-16 border-t-8 border-t-blue-400 hover:border-t-white transition-all">
+                    <div class="text-7xl mb-6 drop-shadow-lg">🥇</div>
+                    <div class="text-4xl font-bold text-white mb-4">Mandal Topper</div>
+                    <p class="text-2xl text-gray-300">Continuous Record</p>
+                </div>
+                <div class="glass-card w-1/3 py-16 border-t-8 border-t-green-400 hover:border-t-white transition-all">
+                    <div class="text-7xl mb-6 drop-shadow-lg">📈</div>
+                    <div class="text-4xl font-bold text-white mb-4">Excellence</div>
+                    <p class="text-2xl text-gray-300">Academic Growth</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="overlay" style="background: #0f172a;"></div>
+        <div class="content-layer">
+            <div class="glass-panel flex items-center animate-up">
+                <div class="w-1/2 pr-12 text-center">
+                    <i class="fas fa-graduation-cap text-9xl text-gold mb-8 drop-shadow-[0_0_40px_rgba(251,191,36,0.4)]"></i>
+                    <h2 class="text-4xl font-bold mb-6 leading-tight">National Means-cum-Merit Scholarship</h2>
+                    <div class="inline-block bg-gold text-black px-8 py-3 rounded-full font-bold text-3xl mt-4 shadow-lg">
+                        5 Students Selected
+                    </div>
+                </div>
+                <div class="w-1/2 pl-12 border-l border-white/20">
+                    <h3 class="text-3xl text-blue-300 mb-8 font-semibold">Our Approach:</h3>
+                    <ul class="space-y-6 text-2xl">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-gold mr-4 text-3xl"></i> Special coaching sessions</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-gold mr-4 text-3xl"></i> Teacher mentoring</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-gold mr-4 text-3xl"></i> Student commitment</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-gold mr-4 text-3xl"></i> Scholarship guidance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="overlay" style="background: #1e3a8a;"></div>
+        <div class="content-layer">
+            <h2 class="subtitle-large text-gold text-center mb-16 animate-up">Teachers Who Never Give Up</h2>
+            <div class="grid grid-cols-2 gap-10 animate-up delay-1">
+                <div class="glass-card text-center p-10 flex flex-col items-center">
+                    <i class="fas fa-eye text-5xl text-blue-300 mb-6 bg-white/10 p-4 rounded-full"></i>
+                    <h4 class="text-2xl font-bold mb-3">Personal Monitoring</h4>
+                    <p class="text-lg text-gray-200">Teachers personally monitor every single child's academic progress.</p>
+                </div>
+                <div class="glass-card text-center p-10 flex flex-col items-center">
+                    <i class="fas fa-home text-5xl text-green-300 mb-6 bg-white/10 p-4 rounded-full"></i>
+                    <h4 class="text-2xl font-bold mb-3">Home Visits</h4>
+                    <p class="text-lg text-gray-200">Visiting homes when necessary to bridge gaps and build trust.</p>
+                </div>
+                <div class="glass-card text-center p-10 flex flex-col items-center">
+                    <i class="fas fa-hands-helping text-5xl text-yellow-300 mb-6 bg-white/10 p-4 rounded-full"></i>
+                    <h4 class="text-2xl font-bold mb-3">Remedial Classes</h4>
+                    <p class="text-lg text-gray-200">Identifying weak learners early and conducting extra supportive classes.</p>
+                </div>
+                <div class="glass-card text-center p-10 flex flex-col items-center">
+                    <i class="fas fa-users text-5xl text-pink-300 mb-6 bg-white/10 p-4 rounded-full"></i>
+                    <h4 class="text-2xl font-bold mb-3">Guide & Encourage</h4>
+                    <p class="text-lg text-gray-200">Guiding parents consistently and encouraging every student to shine.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-bg" style="background-image: url('images/Together.jpeg');"></div>
+        <div class="overlay" style="background: rgba(6, 78, 59, 0.85);"></div>
+        <div class="content-layer">
+            <div class="glass-panel animate-up flex items-center">
+                <div class="w-1/3 flex justify-center items-center border-r border-white/20 pr-10">
+                    <i class="fas fa-chess-king text-9xl text-gold drop-shadow-[0_0_30px_rgba(251,191,36,0.6)]"></i>
+                </div>
+                <div class="w-2/3 pl-12">
+                    <h2 class="title-huge text-gold mb-6 text-5xl">Leadership Makes the Difference</h2>
+                    <p class="text-2xl mb-8 text-gray-200 font-light">The Headmaster's proactive role is the engine driving the school forward.</p>
+                    <div class="grid grid-cols-2 gap-6 text-xl font-semibold">
+                        <div class="bg-white/10 px-6 py-4 rounded-lg flex items-center"><i class="fas fa-bullseye text-gold mr-3"></i> Vision & Planning</div>
+                        <div class="bg-white/10 px-6 py-4 rounded-lg flex items-center"><i class="fas fa-chart-line text-gold mr-3"></i> Continuous Monitoring</div>
+                        <div class="bg-white/10 px-6 py-4 rounded-lg flex items-center"><i class="fas fa-fire text-gold mr-3"></i> Motivation</div>
+                        <div class="bg-white/10 px-6 py-4 rounded-lg flex items-center"><i class="fas fa-lightbulb text-gold mr-3"></i> Innovation</div>
+                        <div class="bg-white/10 px-6 py-4 rounded-lg flex items-center"><i class="fas fa-handshake text-gold mr-3"></i> Parent Meetings</div>
+                        <div class="bg-white/10 px-6 py-4 rounded-lg flex items-center"><i class="fas fa-file-alt text-gold mr-3"></i> Academic Reviews</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="overlay" style="background: radial-gradient(circle, #1e3a8a 0%, #0f172a 100%);"></div>
+        <div class="content-layer text-center">
+            <h2 class="title-huge text-gold mb-16 animate-up">Every Child Matters</h2>
+            <div class="relative w-[500px] h-[500px] mx-auto animate-up delay-1">
+                <i class="fas fa-heart text-red-500/20 drop-shadow-[0_0_50px_rgba(239,68,68,0.3)]" style="font-size: 28rem; position: absolute; top:50%; left:50%; transform: translate(-50%, -50%);"></i>
+                <div class="absolute inset-0 flex flex-col justify-center items-center z-10 space-y-6 font-bold text-2xl">
+                    <div class="glass-card px-8 py-3 rounded-full text-white hover:text-gold transition">Individual Mentoring</div>
+                    <div class="glass-card px-8 py-3 rounded-full text-white hover:text-gold transition">Personal Attention</div>
+                    <div class="glass-card px-8 py-3 rounded-full text-white hover:text-gold transition">Emotional Support</div>
+                    <div class="glass-card px-8 py-3 rounded-full text-white hover:text-gold transition">Academic Guidance</div>
+                    <div class="glass-card px-8 py-3 rounded-full text-white hover:text-gold transition">Career Counselling</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-bg" style="background-image: url('images/Assembly.jpeg');"></div>
+        <div class="overlay" style="background: rgba(15, 23, 42, 0.9);"></div>
+        <div class="content-layer">
+            <h2 class="subtitle-large text-gold text-center mb-16 animate-up">Student Counselling</h2>
+            <div class="grid grid-cols-3 gap-8 animate-up delay-1">
+                <div class="glass-card text-center py-10"><i class="fas fa-comments text-5xl text-blue-400 mb-6 drop-shadow-md"></i><h4 class="text-2xl font-bold">Regular Sessions</h4></div>
+                <div class="glass-card text-center py-10"><i class="fas fa-arrow-up text-5xl text-green-400 mb-6 drop-shadow-md"></i><h4 class="text-2xl font-bold">Confidence Building</h4></div>
+                <div class="glass-card text-center py-10"><i class="fas fa-brain text-5xl text-purple-400 mb-6 drop-shadow-md"></i><h4 class="text-2xl font-bold">Stress Management</h4></div>
+                <div class="glass-card text-center py-10"><i class="fas fa-briefcase text-5xl text-yellow-400 mb-6 drop-shadow-md"></i><h4 class="text-2xl font-bold">Career Awareness</h4></div>
+                <div class="glass-card text-center py-10"><i class="fas fa-smile text-5xl text-pink-400 mb-6 drop-shadow-md"></i><h4 class="text-2xl font-bold">Emotional Well-being</h4></div>
+                <div class="glass-card text-center py-10"><i class="fas fa-bullseye text-5xl text-red-400 mb-6 drop-shadow-md"></i><h4 class="text-2xl font-bold">Goal Setting</h4></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="overlay" style="background: #064e3b;"></div>
+        <div class="content-layer text-center">
+            <h2 class="subtitle-large text-gold mb-16 animate-up">When Students Face Problems</h2>
+            <div class="flex flex-col items-center animate-up delay-1 w-3/4 mx-auto">
+                <div class="w-full glass-card text-3xl font-bold text-center border-l-8 border-l-blue-400 py-6">Teacher Notices</div>
+                <div class="process-arrow"><i class="fas fa-chevron-down text-3xl"></i></div>
+                <div class="w-full glass-card text-3xl font-bold text-center border-l-8 border-l-purple-400 py-6">Counselling</div>
+                <div class="process-arrow"><i class="fas fa-chevron-down text-3xl"></i></div>
+                <div class="w-full glass-card text-3xl font-bold text-center border-l-8 border-l-yellow-400 py-6">Guidance & Motivation</div>
+                <div class="process-arrow"><i class="fas fa-chevron-down text-3xl"></i></div>
+                <div class="w-full glass-card text-3xl font-bold text-center border-l-8 border-l-green-400 py-6">Parent Support</div>
+                <div class="process-arrow"><i class="fas fa-chevron-down text-3xl"></i></div>
+                <div class="w-full bg-gold text-black py-6 rounded-2xl text-4xl font-bold text-center shadow-[0_10px_40px_rgba(251,191,36,0.6)] transform scale-110 mt-4">Student Success</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-bg" style="background-image: url('images/FieldTrip.jpeg');"></div>
+        <div class="overlay" style="background: rgba(15, 23, 42, 0.75);"></div>
+        <div class="content-layer">
+            <h2 class="title-huge text-gold mb-10 animate-up text-center">Learning Beyond Classroom</h2>
+            <div class="glass-panel animate-up delay-1">
+                <div class="grid grid-cols-2 gap-12 items-center">
+                    <div>
+                        <ul class="space-y-6 text-2xl">
+                            <li class="flex items-center"><i class="fas fa-bus text-gold mr-4 w-10 text-3xl"></i> Field Trips</li>
+                            <li class="flex items-center"><i class="fas fa-map text-gold mr-4 w-10 text-3xl"></i> Educational Tours</li>
+                            <li class="flex items-center"><i class="fas fa-monument text-gold mr-4 w-10 text-3xl"></i> Historical Places</li>
+                            <li class="flex items-center"><i class="fas fa-leaf text-gold mr-4 w-10 text-3xl"></i> Nature Learning</li>
+                            <li class="flex items-center"><i class="fas fa-flask text-gold mr-4 w-10 text-3xl"></i> Experiential Learning</li>
+                        </ul>
+                        <p class="mt-10 text-blue-100 text-xl italic font-semibold border-l-4 border-gold pl-6 bg-white/5 py-4 rounded-r-lg">Making Social Studies meaningful outside the four walls.</p>
+                    </div>
+                    <div class="rounded-xl overflow-hidden border-4 border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                         <img src="images/FieldTrip.jpeg" alt="Field Trip Banner" class="w-full h-auto">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-bg" style="background-image: url('images/SwachBharat.jpeg');"></div>
+        <div class="overlay" style="background: rgba(6, 78, 59, 0.75);"></div>
+        <div class="content-layer text-center flex flex-col items-center justify-center">
+            <div class="glass-panel inline-block animate-up max-w-4xl">
+                <h2 class="title-huge text-green-300 mb-10">Safe & Green Campus</h2>
+                <div class="flex flex-col gap-6 mt-8">
+                    <div class="glass-card px-8 py-5 rounded-full text-2xl flex items-center justify-center"><i class="fas fa-tree text-green-400 mr-4 text-3xl"></i> Lush Green Environment</div>
+                    <div class="glass-card px-8 py-5 rounded-full text-2xl flex items-center justify-center"><i class="fas fa-broom text-yellow-400 mr-4 text-3xl"></i> Impeccably Clean Campus</div>
+                    <div class="glass-card px-8 py-5 rounded-full text-2xl flex items-center justify-center"><i class="fas fa-dove text-white mr-4 text-3xl"></i> Peaceful Learning Atmosphere</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-bg" style="background-image: url('images/Assembly.jpeg');"></div>
+        <div class="overlay" style="background: rgba(15, 23, 42, 0.8);"></div>
+        <div class="content-layer">
+            <div class="glass-panel animate-up">
+                <h2 class="title-huge text-gold mb-10 text-center">Morning Assembly</h2>
+                <div class="grid grid-cols-3 gap-8 text-2xl font-semibold">
+                    <div class="flex items-center bg-white/5 p-4 rounded-lg border border-white/10"><i class="fas fa-user-shield text-blue-400 mr-4 text-3xl"></i> Discipline</div>
+                    <div class="flex items-center bg-white/5 p-4 rounded-lg border border-white/10"><i class="fas fa-users text-blue-400 mr-4 text-3xl"></i> Unity</div>
+                    <div class="flex items-center bg-white/5 p-4 rounded-lg border border-white/10"><i class="fas fa-flag text-blue-400 mr-4 text-3xl"></i> Patriotism</div>
+                    <div class="flex items-center bg-white/5 p-4 rounded-lg border border-white/10"><i class="fas fa-om text-blue-400 mr-4 text-3xl"></i> Meditation</div>
+                    <div class="flex items-center bg-white/5 p-4 rounded-lg border border-white/10"><i class="fas fa-pray text-blue-400 mr-4 text-3xl"></i> Prayer</div>
+                    <div class="flex items-center bg-white/5 p-4 rounded-lg border border-white/10"><i class="fas fa-newspaper text-blue-400 mr-4 text-3xl"></i> News Reading</div>
+                </div>
+                <div class="mt-12 text-center text-3xl italic text-gray-200 font-light border-t border-white/20 pt-8">
+                    Starting the day with the <span class="text-gold font-bold">Thought for the Day</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-bg" style="background-image: url('images/SwachBharat.jpeg');"></div>
+        <div class="overlay" style="background: rgba(15, 23, 42, 0.85);"></div>
+        <div class="content-layer">
+            <h2 class="title-huge text-gold text-center mb-16 animate-up">Community Awareness</h2>
+            <div class="flex justify-center gap-16 items-center animate-up delay-1">
+                <div class="w-1/2 space-y-6 text-2xl font-semibold">
+                    <div class="glass-card flex items-center p-5"><i class="fas fa-life-ring text-gold mr-6 w-10 text-center text-3xl"></i> Life Skills</div>
+                    <div class="glass-card flex items-center p-5"><i class="fas fa-hard-hat text-gold mr-6 w-10 text-center text-3xl"></i> Safety Programs</div>
+                    <div class="glass-card flex items-center p-5"><i class="fas fa-laptop-code text-gold mr-6 w-10 text-center text-3xl"></i> Cyber Awareness</div>
+                    <div class="glass-card flex items-center p-5"><i class="fas fa-hands-helping text-gold mr-6 w-10 text-center text-3xl"></i> Community Participation</div>
+                    <div class="glass-card flex items-center p-5"><i class="fas fa-crown text-gold mr-6 w-10 text-center text-3xl"></i> Leadership</div>
+                </div>
+                <div class="w-1/2 flex justify-center">
+                     <i class="fas fa-bullhorn text-[12rem] text-blue-400 opacity-40 drop-shadow-[0_0_50px_rgba(96,165,250,0.5)]"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="overlay" style="background: linear-gradient(135deg, #1e3a8a, #064e3b);"></div>
+        <div class="content-layer">
+            <h2 class="title-huge text-white text-center mb-8 animate-up">PM SHRI <span class="text-gold">Initiatives</span></h2>
+            <div class="grid grid-cols-3 gap-8 mt-16 animate-up delay-1">
+                <div class="glass-panel text-center hover:bg-white/20 transition cursor-default group py-12">
+                    <i class="fas fa-desktop text-6xl text-blue-300 mb-6 group-hover:scale-110 transition"></i>
+                    <h3 class="text-2xl font-bold">Smart Classrooms</h3>
+                </div>
+                <div class="glass-panel text-center hover:bg-white/20 transition cursor-default group py-12">
+                    <i class="fas fa-vial text-6xl text-green-300 mb-6 group-hover:scale-110 transition"></i>
+                    <h3 class="text-2xl font-bold">Experiential Learning</h3>
+                </div>
+                <div class="glass-panel text-center hover:bg-white/20 transition cursor-default group py-12">
+                    <i class="fas fa-puzzle-piece text-6xl text-yellow-300 mb-6 group-hover:scale-110 transition"></i>
+                    <h3 class="text-2xl font-bold">Activity Based</h3>
+                </div>
+                <div class="glass-panel text-center hover:bg-white/20 transition cursor-default group py-12">
+                    <i class="fas fa-network-wired text-6xl text-purple-300 mb-6 group-hover:scale-110 transition"></i>
+                    <h3 class="text-2xl font-bold">ICT & Innovation</h3>
+                </div>
+                <div class="glass-panel text-center hover:bg-white/20 transition cursor-default group col-span-2 py-12 bg-gold/10 border-gold/30">
+                    <i class="fas fa-tools text-6xl text-gold mb-6 group-hover:scale-110 transition"></i>
+                    <h3 class="text-3xl font-bold text-gold">Skill Education</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-bg" style="background-image: url('images/SwachBharat.jpeg');"></div>
+        <div class="overlay" style="background: rgba(15, 23, 42, 0.85);"></div>
+        <div class="content-layer">
+            <h2 class="title-huge text-gold text-center mb-16 animate-up">Holistic Development</h2>
+            <div class="flex flex-wrap justify-center gap-6 animate-up delay-1 max-w-5xl mx-auto">
+                <span class="px-8 py-5 glass-card rounded-full text-2xl font-bold hover:text-gold">Academics</span>
+                <span class="px-8 py-5 glass-card rounded-full text-2xl font-bold hover:text-gold">Sports</span>
+                <span class="px-8 py-5 glass-card rounded-full text-2xl font-bold hover:text-gold">Culture</span>
+                <span class="px-8 py-5 glass-card rounded-full text-2xl font-bold hover:text-gold">Leadership</span>
+                <span class="px-8 py-5 glass-card rounded-full text-2xl font-bold hover:text-gold">Environmental Activities</span>
+                <span class="px-8 py-5 glass-card rounded-full text-2xl font-bold hover:text-gold">Field Visits</span>
+                <span class="px-8 py-5 glass-card rounded-full text-2xl font-bold hover:text-gold">Life Skills</span>
+                <span class="px-8 py-5 glass-card rounded-full text-2xl font-bold hover:text-gold">Digital Literacy</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="overlay" style="background: #064e3b;"></div>
+        <div class="content-layer text-center">
+            <h2 class="title-huge text-gold mb-16 animate-up">The Secret Behind Success</h2>
+            <div class="relative w-[600px] h-[600px] mx-auto animate-up delay-1">
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-gold rounded-full flex items-center justify-center text-black font-extrabold text-3xl z-10 shadow-[0_0_60px_rgba(251,191,36,0.8)] text-center leading-tight">
+                    Working<br>Together
+                </div>
+                <div class="absolute top-0 left-1/2 transform -translate-x-1/2 glass-card px-8 py-4 rounded-full font-bold text-2xl">Headmaster</div>
+                <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 glass-card px-8 py-4 rounded-full font-bold text-2xl">Students</div>
+                <div class="absolute top-1/2 left-0 transform -translate-y-1/2 glass-card px-8 py-4 rounded-full font-bold text-2xl">Teachers</div>
+                <div class="absolute top-1/2 right-0 transform -translate-y-1/2 glass-card px-8 py-4 rounded-full font-bold text-2xl">Parents</div>
+                <div class="absolute bottom-16 right-16 glass-card px-8 py-4 rounded-full font-bold text-2xl">Community</div>
+                <div class="absolute top-16 left-16 glass-card px-8 py-4 rounded-full font-bold text-2xl">Officials</div>
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[450px] h-[450px] border-4 border-dashed border-white/20 rounded-full z-0 animate-[spin_40s_linear_infinite]"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-bg" style="background-image: url('images/Together.jpeg');"></div>
+        <div class="overlay" style="background: rgba(15, 23, 42, 0.9);"></div>
+        <div class="content-layer">
+            <div class="glass-panel animate-up max-w-4xl mx-auto">
+                <h2 class="title-huge text-gold mb-12 text-center text-5xl">Transformation Timeline</h2>
+                <div class="timeline-container text-2xl space-y-8">
+                    <div class="timeline-item"><span class="font-bold text-blue-300 w-32 inline-block">Earlier:</span> Challenges & Limited Resources</div>
+                    <div class="timeline-item"><span class="font-bold text-green-300 w-32 inline-block">Phase 1:</span> Improved Teaching & Mentoring</div>
+                    <div class="timeline-item"><span class="font-bold text-yellow-300 w-32 inline-block">Phase 2:</span> Academic Excellence Established</div>
+                    <div class="timeline-item"><span class="font-bold text-purple-300 w-32 inline-block">Phase 3:</span> Community Trust Built</div>
+                    <div class="timeline-item"><span class="font-bold text-pink-300 w-32 inline-block">Phase 4:</span> Private School Admissions Shift</div>
+                    <div class="timeline-item border-none"><span class="font-bold text-gold w-32 inline-block text-3xl">Today:</span> <span class="text-gold text-3xl">PM SHRI Recognition & Excellence</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="overlay" style="background: #0f172a;"></div>
+        <div class="content-layer">
+            <h2 class="title-huge text-gold text-center mb-16 animate-up">Achievements Dashboard</h2>
+            <div class="grid grid-cols-3 gap-8 animate-up delay-1">
+                <div class="glass-card text-center py-10"><div class="text-7xl font-bold text-white mb-4 counter drop-shadow-md" data-target="420">0</div><p class="text-gold font-bold text-xl uppercase tracking-wider">Total Students</p></div>
+                <div class="glass-card text-center py-10"><div class="text-7xl font-bold text-white mb-4 drop-shadow-md">+<span class="counter" data-target="150">0</span></div><p class="text-gold font-bold text-xl uppercase tracking-wider">New Admissions</p></div>
+                <div class="glass-card text-center py-10"><div class="text-7xl font-bold text-white mb-4 drop-shadow-md"><span class="counter" data-target="100">0</span>+</div><p class="text-gold font-bold text-xl uppercase tracking-wider">Private to Govt Shift</p></div>
+                <div class="glass-card text-center py-10 border-b-4 border-b-blue-400"><div class="text-7xl font-bold text-white mb-4 drop-shadow-md">10</div><p class="text-gold font-bold text-xl uppercase tracking-wider">GPA Achieved</p></div>
+                <div class="glass-card text-center py-10 border-b-4 border-b-green-400"><div class="text-7xl font-bold text-white mb-4 counter drop-shadow-md" data-target="5">0</div><p class="text-gold font-bold text-xl uppercase tracking-wider">NMMS Selections</p></div>
+                <div class="glass-card text-center flex flex-col justify-center bg-gold text-black transform scale-105 shadow-[0_10px_30px_rgba(251,191,36,0.4)]"><div class="text-4xl font-extrabold mb-2">Mandal Topper</div><p class="font-bold text-xl uppercase">Continuous Record</p></div>
+            </div>
+            <div class="mt-12 text-center glass-panel py-6 rounded-2xl font-bold text-3xl tracking-widest uppercase text-white shadow-2xl border-gold/50 border">
+                🏆 One of the Best Schools in Mancherial District 🏆
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-bg" style="background-image: url('images/FieldTrip.jpeg');"></div>
+        <div class="overlay" style="background: rgba(6, 78, 59, 0.85);"></div>
+        <div class="content-layer">
+            <div class="glass-panel animate-up max-w-5xl mx-auto">
+                <h2 class="title-huge text-gold mb-12 text-center text-5xl">What Makes Us Different</h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8 text-center">
+                    <div class="glass-card py-10 hover:bg-white/20 transition"><i class="fas fa-user-friends text-5xl mb-4 text-blue-300 drop-shadow-md"></i><h4 class="font-bold text-xl">Personal Care</h4></div>
+                    <div class="glass-card py-10 hover:bg-white/20 transition"><i class="fas fa-clipboard-check text-5xl mb-4 text-blue-300 drop-shadow-md"></i><h4 class="font-bold text-xl">Continuous Assessment</h4></div>
+                    <div class="glass-card py-10 hover:bg-white/20 transition"><i class="fas fa-hands-helping text-5xl mb-4 text-blue-300 drop-shadow-md"></i><h4 class="font-bold text-xl">Counselling</h4></div>
+                    <div class="glass-card py-10 hover:bg-white/20 transition"><i class="fas fa-fire text-5xl mb-4 text-blue-300 drop-shadow-md"></i><h4 class="font-bold text-xl">Motivation</h4></div>
+                    <div class="glass-card py-10 hover:bg-white/20 transition"><i class="fas fa-calendar-alt text-5xl mb-4 text-blue-300 drop-shadow-md"></i><h4 class="font-bold text-xl">Academic Planning</h4></div>
+                    <div class="glass-card py-10 border-2 border-gold bg-gold/10 hover:bg-gold/20 transition transform scale-105"><i class="fas fa-heart text-5xl mb-4 text-gold drop-shadow-md"></i><h4 class="font-bold text-gold text-2xl">Teacher Commitment</h4></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="overlay" style="background: #1e3a8a;"></div>
+        <div class="content-layer text-center flex flex-col items-center justify-center h-full">
+            <i class="fas fa-quote-left text-8xl text-gold/40 mb-10 animate-up drop-shadow-lg"></i>
+            <h2 class="text-6xl font-light leading-[1.3] mb-10 animate-up delay-1" style="max-width: 1000px;">
+                Great schools are not built by buildings.<br>
+                <span class="font-extrabold text-gold tracking-wide block mt-6">They are built by teachers who refuse to give up on children.</span>
+            </h2>
+            <i class="fas fa-quote-right text-8xl text-gold/40 mt-6 animate-up delay-2 drop-shadow-lg"></i>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-bg" style="background-image: url('images/extra2.jpeg');"></div>
+        <div class="overlay" style="background: rgba(15, 23, 42, 0.85);"></div>
+        <div class="content-layer">
+            <div class="glass-panel animate-up max-w-5xl mx-auto">
+                <h2 class="title-huge text-gold mb-8 text-center text-5xl">To Our Social Studies Teachers</h2>
+                <p class="text-3xl mb-12 font-light text-center text-white">How Social Studies inspires beyond the textbook:</p>
+                <div class="grid grid-cols-2 gap-x-12 gap-y-6 text-2xl font-semibold px-10">
+                    <div class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-4 text-3xl"></i> Fostering Active Citizenship</div>
+                    <div class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-4 text-3xl"></i> Developing Leadership</div>
+                    <div class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-4 text-3xl"></i> Environmental Awareness</div>
+                    <div class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-4 text-3xl"></i> Preserving Heritage</div>
+                    <div class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-4 text-3xl"></i> Field Experiential Learning</div>
+                    <div class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-4 text-3xl"></i> Encouraging Critical Thinking</div>
+                    <div class="flex items-center col-span-2 text-gold font-bold justify-center mt-6 text-3xl glass-card py-4 bg-black/20"><i class="fas fa-star text-gold mr-4"></i> Inspiring Community Participation</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="overlay" style="background: #064e3b;"></div>
+        <div class="content-layer text-center">
+            <h2 class="title-huge text-gold mb-16 animate-up">Our Future Vision</h2>
+            <div class="grid grid-cols-3 gap-10 animate-up delay-1">
+                <div class="glass-card text-center py-12"><i class="fas fa-users text-6xl mb-6 text-white drop-shadow-md"></i><h3 class="text-3xl font-bold">500+ Students</h3></div>
+                <div class="glass-card text-center py-12"><i class="fas fa-medal text-6xl mb-6 text-white drop-shadow-md"></i><h3 class="text-3xl font-bold">More 10 GPAs</h3></div>
+                <div class="glass-card text-center py-12"><i class="fas fa-star text-6xl mb-6 text-white drop-shadow-md"></i><h3 class="text-3xl font-bold">More NMMS Selections</h3></div>
+                <div class="glass-card text-center py-12"><i class="fas fa-tv text-6xl mb-6 text-white drop-shadow-md"></i><h3 class="text-3xl font-bold">Digital Classrooms</h3></div>
+                <div class="glass-card text-center py-12"><i class="fas fa-microscope text-6xl mb-6 text-white drop-shadow-md"></i><h3 class="text-3xl font-bold">Innovation Labs</h3></div>
+                <div class="glass-card text-center py-12 bg-gold/20 border-2 border-gold shadow-[0_0_30px_rgba(251,191,36,0.3)] transform scale-105"><i class="fas fa-trophy text-6xl mb-6 text-gold drop-shadow-md"></i><h3 class="text-3xl font-bold text-gold">State-Level Recognition</h3></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="overlay" style="background: #0f172a;"></div>
+        <div class="content-layer text-center max-w-6xl">
+            <h2 class="title-huge text-gold mb-12 animate-up">Together We Grow</h2>
+            <div class="collage-grid animate-up delay-1">
+                <img src="images/Together.jpeg" class="collage-img" style="grid-column: span 2;">
+                <img src="images/FieldTrip.jpeg" class="collage-img">
+                <img src="images/extra3.jpeg" class="collage-img">
+                <img src="images/extra2.jpeg" class="collage-img" style="grid-column: span 2;">
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="overlay" style="background: linear-gradient(135deg, #1e3a8a, #0f172a);"></div>
+        <div class="content-layer text-center">
+            <div class="glass-panel animate-up max-w-5xl mx-auto py-20">
+                <h1 class="text-7xl font-bold mb-10 text-gold tracking-tight drop-shadow-lg">Thank You, Teachers</h1>
+                <p class="text-4xl font-light italic leading-relaxed text-gray-200 px-10">
+                    "Every Child Deserves a Teacher<br>Who Never Gives Up."
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-bg" style="background-image: url('images/extra3.jpeg');"></div>
+        <div class="overlay" style="background: rgba(0,0,0,0.75);"></div>
+        <div class="content-layer text-center flex flex-col justify-center items-center h-full animate-up">
+            <h1 class="text-[5.5rem] font-black text-white mb-6 tracking-tight drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]">PM SHRI ZPHS THEEGALPAHAD</h1>
+            <h2 class="text-4xl text-gold mb-20 font-semibold tracking-widest uppercase">Transforming Lives Through Education</h2>
+            <div class="text-4xl font-bold tracking-[0.4em] uppercase border-y-4 border-gold py-6 px-16 glass-panel text-white">
+                Thank You
+            </div>
+        </div>
+    </div>
+
+    <div class="progress-bar" id="progressBar" style="width: 3.33%;"></div>
+
+    <div class="controls">
+        <button class="control-btn" id="prevBtn" title="Previous Slide"><i class="fas fa-chevron-left text-xl"></i></button>
+        <button class="control-btn" id="nextBtn" title="Next Slide"><i class="fas fa-chevron-right text-xl"></i></button>
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressBar = document.getElementById('progressBar');
+        let currentSlide = 0;
+        let isAnimating = false;
+
+        function updateSlides() {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                    animateCounters(slide);
+                } else if (index < currentSlide) {
+                    slide.classList.add('prev');
+                }
+            });
+
+            const progress = ((currentSlide + 1) / slides.length) * 100;
+            progressBar.style.width = progress + '%';
+
+            setTimeout(() => {
+                isAnimating = false;
+            }, 800); 
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlides();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlides();
+            }
+        }
+
+        function animateCounters(activeSlide) {
+            const counters = activeSlide.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const duration = 2000; 
+                const increment = target / (duration / 16); 
+                let current = 0;
+
+                counter.innerText = '0';
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                
+                setTimeout(() => {
+                    requestAnimationFrame(updateCounter);
+                }, 600);
+            });
+        }
+
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space' || e.key === 'PageDown') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                prevSlide();
+            }
+        });
+
+        setTimeout(() => { animateCounters(slides[0]); }, 500);
+    });
+</script>
+</body>
+</html>
